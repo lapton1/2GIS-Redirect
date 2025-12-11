@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Открываем Technodom…</title>
+  <title>Открываем 2GIS…</title>
 
   <style>
     body {
@@ -12,7 +12,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       text-align: center;
       background: #ffffff;
-      color: #333;
+      color: #333333;
     }
     #fallback {
       display: none;
@@ -23,7 +23,7 @@
       font-size: 17px;
       border-radius: 10px;
       border: none;
-      background: #ff6f00;
+      background: #00A94F; /* 2GIS Green */
       color: white;
       cursor: pointer;
     }
@@ -31,7 +31,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      const target = "https://www.technodom.kz/cms/discount10";
+      const target = "https://go.2gis.com/Zzmmb";
 
       // Detect iOS device
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -46,13 +46,13 @@
       const isIOSWebView = isIOS && !isSafari;
 
       if (isIOSWebView) {
-        // WK-1: No auto-open → show button immediately
+        // WK-1: no automatic redirect, show button immediately
         document.getElementById("fallback").style.display = "block";
       } else {
-        // Instant redirect for Android + Safari iOS + Telegram iOS
+        // Android + Safari iOS + Telegram iOS → instant redirect
         window.location.replace(target);
 
-        // Show fallback only if redirect gets blocked
+        // Show fallback if redirect fails (user stays on page)
         setTimeout(() => {
           if (!document.hidden) {
             document.getElementById("fallback").style.display = "block";
@@ -64,12 +64,12 @@
 </head>
 
 <body>
-  <h2>Открываем Technodom…</h2>
+  <h2>Открываем 2GIS…</h2>
   <p>Если приложение не открылось автоматически, нажмите кнопку ниже.</p>
 
   <div id="fallback">
-    <button onclick="window.location.href='https://www.technodom.kz/cms/discount10'">
-      Открыть в приложении Technodom
+    <button onclick="window.location.href='https://go.2gis.com/Zzmmb'">
+      Открыть в приложении 2GIS
     </button>
   </div>
 </body>
